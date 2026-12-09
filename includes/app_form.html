@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Application Forms</title>
+  <style>
+    /* Palitan dito ang kulay kung gusto mong tumugma sa sidebar/theme ng system */
+    .ipf-wrapper {
+      --primary: #444;
+      --primary-hover: #5a5a5a;
+      --text: #000000;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --card: #e8e8e859;
+      width: 100%;
+      padding: 24px;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .ipf-wrapper * { box-sizing: border-box; }
+
+    /* ===== Header ===== */
+    .ipf-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .ipf-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ===== Info banner ===== */
+    .ipf-note {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-left: 4px solid #444;
+      color: #374151;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 20px 0 24px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .ipf-note svg { flex-shrink: 0; margin-top: 2px; }
+
+    /* ===== Grid ===== */
+    .ipf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    /* ===== Card ===== */
+    .ipf-card {
+      --accent: #444;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .ipf-card:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+
+    .ipf-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ipf-card .desc {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #000000;
+    }
+
+    /* ===== Primary button (laging nakikita) ===== */
+    .ipf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .ipf-btn:hover { background: var(--primary-hover); }
+    .ipf-btn:focus-visible {
+      outline: 3px solid #444;
+      outline-offset: 2px;
+    }
+
+    /* ===== Collapsible help ===== */
+    .ipf-card details {
+      margin-top: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+    }
+    .ipf-card summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .ipf-card summary::-webkit-details-marker { display: none; }
+    .ipf-card summary::before {
+      content: "▸";
+      font-size: 0.8rem;
+      transition: transform 0.15s ease;
+    }
+    .ipf-card details[open] summary::before { transform: rotate(90deg); }
+    .ipf-card summary:hover { color: var(--text); }
+    .ipf-card summary:focus-visible {
+      outline: 2px solid #444;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .ipf-card ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: #374151;
+      line-height: 1.6;
+    }
+    .ipf-card ol li { margin-bottom: 4px; }
+    .ipf-card .kbd {
+      display: inline-block;
+      padding: 1px 7px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* ===== Footer hint ===== */
+    .ipf-footer {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .ipf-wrapper { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ipf-wrapper">
+
+  <div class="ipf-header">
+    <h1>IP Application Forms</h1>
+    <p>Download the official IPOPHL form for your classification</p>
+  </div>
+
+  <div class="ipf-note">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <div>
+      Each button opens the IPOPHL page for that classification in a new tab. After you download and fill out the form, upload it as the <strong>Application Form</strong> in <strong>New IP Application</strong>.
+    </div>
+  </div>
+
+  <div class="ipf-grid">
+
+    <!-- Patent -->
+    <article class="ipf-card patent">
+      <h3>Patent</h3>
+      <p class="desc">Do you have an innovation that's new, inventive, and can be used in industry? You can protect it through a patent.</p>
+      <a class="ipf-btn" href="https://www.ipophil.gov.ph/patent/" target="_blank" rel="noopener noreferrer">
+        Go to IPOPHL Patent
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <details>
+        <summary>Where do I click?</summary>
+        <ol>
+          <li>Open the page using the button above.</li>
+          <li>Look for the <strong>Quick Links</strong> on the right side.</li>
+          <li>Click <span class="kbd">Application form</span>. That is the form you will download for the patent.</li>
+        </ol>
+      </details>
+    </article>
+
+    <!-- Utility Model -->
+    <article class="ipf-card utility">
+      <h3>Utility Model</h3>
+      <p class="desc">Is your innovation new and useful in industry but may not be inventive enough? This can still be protected as a utility model.</p>
+      <a class="ipf-btn" href="https://www.ipophil.gov.ph/services/utility-model/" target="_blank" rel="noopener noreferrer">
+        Go to IPOPHL Utility Model
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <details>
+        <summary>Where do I click?</summary>
+        <ol>
+          <li>Open the page using the button above.</li>
+          <li>Look for the <strong>Quick Links</strong> on the right side.</li>
+          <li>Click <span class="kbd">FORM</span>. That is the form you will download for the utility model.</li>
+        </ol>
+      </details>
+    </article>
+
+    <!-- Industrial Design -->
+    <article class="ipf-card design">
+      <h3>Industrial Design</h3>
+      <p class="desc">Are you in the field of visual design and looking to protect your work? New or original designs may be protected.</p>
+      <a class="ipf-btn" href="https://www.ipophil.gov.ph/services/industrial-design/" target="_blank" rel="noopener noreferrer">
+        Go to IPOPHL Industrial Design
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <details>
+        <summary>Where do I click?</summary>
+        <ol>
+          <li>Open the page using the button above.</li>
+          <li>Look for the <strong>Quick Links</strong> on the right side.</li>
+          <li>Click <span class="kbd">FORM</span>. That is the form you will download for the industrial design.</li>
+        </ol>
+      </details>
+    </article>
+
+    <!-- Trademark -->
+    <article class="ipf-card trademark">
+      <h3>Trademark</h3>
+      <p class="desc">If you're a business, distinguishing your goods or services from others may be a competitive advantage.</p>
+      <a class="ipf-btn" href="https://www.ipophil.gov.ph/trademark/" target="_blank" rel="noopener noreferrer">
+        Go to IPOPHL Trademark
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <details>
+        <summary>Where do I click?</summary>
+        <ol>
+          <li>Open the page using the button above.</li>
+          <li>Look for the <strong>Quick Links</strong> on the right side.</li>
+          <li>Click <span class="kbd">FORM</span>. That is the form you will download for the trademark.</li>
+        </ol>
+      </details>
+    </article>
+
+    <!-- Copyright -->
+    <article class="ipf-card copyright">
+      <h3>Copyright</h3>
+      <p class="desc">Protection for your literary, artistic, or scientific work is automatic from the moment you create it.</p>
+      <a class="ipf-btn" href="https://www.ipophil.gov.ph/copyright/" target="_blank" rel="noopener noreferrer">
+        Go to IPOPHL Copyright
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <details>
+        <summary>Where do I click?</summary>
+        <ol>
+          <li>Open the page using the button above.</li>
+          <li>Look for the <strong>Quick Links</strong> on the right side and click <span class="kbd">FORM</span>.</li>
+          <li>You will be directed to all application forms. Find the <strong>Copyright</strong> section.</li>
+          <li>Click <span class="kbd">Registration Form</span>, and <span class="kbd">Supplemental Form</span> for Additional Author/Creator/Copyright Owner/Licensee/Mortgagee.</li>
+        </ol>
+      </details>
+    </article>
+
+  </div>
+
+  <p class="ipf-footer">Links open on the IPOPHL website. If a page looks different, look for the form link in its Quick Links section.</p>
+
+</div>
+
+</body>
+</html>

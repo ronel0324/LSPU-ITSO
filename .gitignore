@@ -1,0 +1,46 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+
+# ML / large files
+ml_api/wheels/
+ml_api/pdf_compil/
+*.whl
+
+# User uploads (keep .htaccess)
+uploads/*
+!uploads/.htaccess
+ml_api/uploads/*
+
+# Logs
+*.log
+error_log.txt
+
+# Database / secrets
+*.sqlite3
+*.db
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+includes/mail_config.php
+# ML caches (auto-generated)
+ml_api/models/*_cache*.pkl
+
+ip_monitoring.sql

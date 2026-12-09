@@ -1,0 +1,17 @@
+{
+  "name": "itso_systems",
+  "version": "1.0.0",
+  "description": "To generate the PDF, we used DOMPDF. We found out that it's necessary to edit the php.ini file so that it can generate images. To enable image generation, you need to go to the folder xampp/php/php.ini, open the php.ini file, look for ;extension=gd, remove the semicolon (\";\"), and then save the file.",
+  "main": "service-worker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  /* Base font-size na sumasabay sa laki ng viewport (mahalaga ito sa TV) */
+  font-size: clamp(14px, 1vw + 0.5vh, 22px);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #b4b4b4be;
+}
+
+.wrapper {
+  position: relative;
+  /* dating: width: 900px; min-height: 550px; */
+  width: clamp(320px, 50vw, 1100px);
+  min-height: clamp(400px, 45vh, 650px);
+  display: flex;
+  background: #28453D;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Left logo side */
+.info-text {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(15px, 2vw, 30px);
+  position: relative;
+}
+
+.info-text img {
+  width: 70%;
+  opacity: 0.95;
+}
+
+.info-footer {
+  position: absolute;
+  bottom: clamp(15px, 2vw, 25px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(0.65rem, 0.75vw, 0.85rem);
+  color: rgba(255,255,255,0.75);
+  padding: 0 15px;
+}
+
+.info-footer a {
+  color: #aef8f8;
+  text-decoration: underline;
+}
+
+.info-footer a:hover {
+  color: #fff;
+}
+
+.info-footer p {
+  margin: 3px 0;
+}
+
+/* Right form side */
+.form-box {
+  flex: 1;
+  padding: clamp(25px, 3vw, 50px) clamp(25px, 3.5vw, 55px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  color: #fff;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 1.8vw, 2rem);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #e0f7f7;
+  margin-bottom: 25px;
+  font-size: clamp(0.85rem, 1vw, 1.1rem);
+}
+
+/* ===== Floating Label Inputs ===== */
+.input-box {
+  position: relative;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.input-box input,
+.input-box select {
+  width: 100%;
+  padding: clamp(10px, 1vw, 16px) 40px clamp(10px, 1vw, 16px) 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: clamp(0.9rem, 1vw, 1.15rem);
+  outline: none;
+  height: clamp(42px, 5vh, 56px);
+}
+
+/* Floating label */
+.input-box label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.7);
+  font-size: clamp(0.85rem, 1vw, 1.1rem);
+  pointer-events: none;
+  transition: 0.3s ease all;
+}
+
+/* When input is focused or has value */
+.input-box input:focus + label,
+.input-box input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 12px;
+  font-size: clamp(0.7rem, 0.85vw, 0.9rem);
+  color: #ffffff;
+  background: rgba(40,69,61,0.8);
+  padding: 0 5px;
+  border-radius: 5px;
+}
+
+/* Hide placeholder text */
+.input-box input::placeholder {
+  color: transparent;
+}
+
+/* Icons inside input */
+.input-box i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.toggle-password {
+  cursor: pointer;
+  pointer-events: auto !important;
+  z-index: 20;
+}
+
+/* Button */
+.btn {
+  width: 100%;
+  height: clamp(42px, 5vh, 56px);
+  border: none;
+  border-radius: 10px;
+  background: #0bb5b5;
+  color: #fff;
+  font-size: clamp(0.9rem, 1vw, 1.15rem);
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #099191;
+}
+
+/* Links */
+.logreg-link {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.logreg-link a {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.logreg-link a:hover {
+  color: #aef8f8;
+}
+
+/* Error messages */
+.error-message {
+  text-align: center;
+  color: #ffb3b3;
+  margin-top: 10px;
+  font-size: clamp(0.75rem, 0.9vw, 1rem);
+}
+
+/* Remember/Forgot link */
+.remember-forgot {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0 15px;
+}
+
+.remember-forgot a {
+  color: #fff;
+  font-size: clamp(0.75rem, 0.9vw, 1rem);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.remember-forgot a:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+/* Select boxes */
+.select-box {
+  position: relative;
+  margin-top: 20px;
+}
+
+.select-box select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: rgba(255,255,255,0.15);
+  color: #e5e5e5;
+  padding: 0 40px 0 15px;
+  border-radius: 10px;
+  font-size: clamp(0.9rem, 1vw, 1.15rem);
+  cursor: pointer;
+  width: 100%;
+  height: clamp(42px, 5vh, 56px);
+  line-height: clamp(42px, 5vh, 56px);
+  outline: none;
+  backdrop-filter: blur(12px);
+  box-sizing: border-box;
+}
+
+.select-box select option {
+  line-height: normal;
+  padding: 8px;
+}
+
+.select-box::after {
+  content: '▼';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #0bb5b5;
+  pointer-events: none;
+}
+
+select option {
+  background: #0b6363;
+  color: #fff;
+}
+
+.login-error {
+    background-color: #fdecea;
+    color: #dc3545;
+    border: 1px solid #f5c2c7;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.verify-message {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    text-align: left;
+}
+.verify-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.verify-message.error {
+    background-color: #fdecea;
+    color: #dc3545;
+    border: 1px solid #f5c2c7;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .wrapper {
+    flex-direction: column;
+    width: 90%;
+    min-height: auto;
+  }
+  .info-text {
+    display: none;
+  }
+}
+
+.email-row { display: flex; align-items: stretch; gap: 5px; }
+.email-row .input-box { flex: 1; margin: 0; }
+.send-code-btn {
+  white-space: nowrap; padding: 0 14px; min-height: 50px;
+  border: none; border-radius: 6px; cursor: pointer;
+  background: #0f766e; color: #fff; font-weight: 600;
+}
+.send-code-btn:disabled { opacity: .6; cursor: not-allowed; }

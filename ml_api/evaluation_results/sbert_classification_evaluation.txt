@@ -1,0 +1,59 @@
+PatentSBERTa -- CLASSIFICATION METRICS
+(synthetic Duplicate / Not-Duplicate pair set)
+============================================================
+Methodology:
+  Positive (Duplicate) pairs   : real document vs. a perturbed
+                                 (partially trimmed + reordered)
+                                 version of itself.
+  Negative (Not Duplicate) pairs: two distinct, randomly sampled
+                                 documents from the corpus (proxy
+                                 assumption -- not manually verified).
+  Decision score                : compute_effective_similarity(),
+                                 reproducing app.py's production
+                                 decision logic exactly (not a raw
+                                 max cosine similarity).
+  Decision threshold            : 0.7 (matches the production
+                                 duplicate-flagging rule in
+                                 create_application.php).
+============================================================
+Positive pairs : 406
+Negative pairs : 406
+Total pairs    : 812
+============================================================
+Accuracy   : 0.9704
+Precision  : 1.0000
+Recall     : 0.9409
+F1-score   : 0.9695
+---
+Confusion Matrix (rows=actual, cols=predicted):
+  True Positive (TP)  : 382
+  False Negative (FN) : 24
+  False Positive (FP) : 0
+  True Negative (TN)  : 406
+---
+LIMITATION: Negative pairs are assumed non-duplicates because no
+manually-verified ground truth exists in the live database. This
+is a standard proxy-evaluation approach for unsupervised
+similarity models, but should be reported as a limitation.
+
+Sample Pair Records:
+  [positive (self vs. perturbed-self)] doc(s)=328 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=58 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=13 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=380 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=141 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=126 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=115 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=72 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=378 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=53 true=Duplicate similarity=0.9812
+  [positive (self vs. perturbed-self)] doc(s)=347 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=403 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=280 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=45 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=303 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=217 true=Duplicate similarity=0.0000
+  [positive (self vs. perturbed-self)] doc(s)=17 true=Duplicate similarity=0.9528
+  [positive (self vs. perturbed-self)] doc(s)=16 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=48 true=Duplicate similarity=1.0000
+  [positive (self vs. perturbed-self)] doc(s)=112 true=Duplicate similarity=0.9687

@@ -1,0 +1,41 @@
+PatentSBERTa -- SEMANTIC SIMILARITY EVALUATION
+============================================================
+Model          : AI-Growth-Lab/PatentSBERTa
+Role           : Semantic Similarity Encoder
+Method         : Sentence-level max cosine similarity
+Data Source    : Live MySQL/MariaDB (ip_monitoring)
+Samples        : 406
+Pairs Compared : 82,215
+============================================================
+Average Cosine Similarity : 0.3993
+Median  Cosine Similarity : 0.3910
+Maximum Similarity        : 1.0000
+Minimum Similarity        : 0.0206
+Std Deviation             : 0.1020
+---
+Distribution:
+  High   (>=0.75) : 0.5%
+  Medium (0.50-0.74): 14.2%
+  Low    (<0.50)  : 85.3%
+
+Retrieval Examples:
+  Query [01]: High-Efficiency Perovskite Solar Cell. A perovskite-based solar cell with improv...
+  Match [71]: TOUCH SCREEN DEVICES EMPLOYING GRAPHENE ELECTRODES. The invention is about a tou...
+  Score: 0.6828
+  --------------------------------------------------
+  Query [02]: MESOPOROUS ACTIVATED CARBONS. Catalytically activated carbon materials and metho...
+  Match [04]: Co9S8/sulfur-nitrogen co-doped carbon composite material and preparation method ...
+  Score: 0.6794
+  --------------------------------------------------
+  Query [03]: Functional product, treatment device of functional substance, applied device of ...
+  Match [294]: (12) INNOVATION PATENT (11) Application No. AU 2020102322 A4  (19) AUSTRALIAN PA...
+  Score: 0.7200
+  --------------------------------------------------
+  Query [04]: Co9S8/sulfur-nitrogen co-doped carbon composite material and preparation method ...
+  Match [37]: SYNTHESIS OF PHENANTHRENE QUINONE. The invention belongs to the catalytic oxydat...
+  Score: 0.7048
+  --------------------------------------------------
+  Query [05]: Alloy Compositions for use as electrode materials and for hydrogen production. T...
+  Match [294]: (12) INNOVATION PATENT (11) Application No. AU 2020102322 A4  (19) AUSTRALIAN PA...
+  Score: 0.6435
+  --------------------------------------------------

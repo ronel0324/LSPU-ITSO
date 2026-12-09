@@ -1,0 +1,25 @@
+XGBoost -- READINESS SCORE REGRESSOR EVALUATION
+============================================================
+Data Source : Live MySQL/MariaDB (ip_monitoring)
+Scope       : ALL records (real ITSO applications + external references)
+Features    : Max Similarity (PatentSBERTa) + Completeness Ratio
+Total Docs : 406
+Test Docs  : 82
+Test Records : 82 (real: 19, external: 63)
+============================================================
+Note: Test records include external WIPO/Google Patents/Espacenet
+reference documents in addition to real ITSO applications. External
+records may behave differently since they did not go through the
+ITSO submission process; interpret results with this in mind.
+Mean Absolute Error (MAE) : 0.0034
+Mean Squared Error  (MSE) : 0.0004
+Root MSE (RMSE)           : 0.0196
+R2 Score                  : 0.9868
+Interpretation            : Excellent fit to defined scoring rule
+Note                      : R2/fit reflects how closely the model
+                            reproduces generate_readiness_score(),
+                            not predictive accuracy on unseen outcomes.
+
+Feature Importances:
+  Max Similarity Score: 0.9596
+  Completeness Ratio: 0.0404

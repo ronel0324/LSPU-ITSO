@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.log
+evaluation_results/
+pdf_compil/
+uploads/
+.git/
+.gitignore
+INSTALLATION_GUIDE.txt
+*.bat

@@ -1,0 +1,17 @@
+# ITSO System - Laragon-Compatible Security Configuration
+# Minimal version for local development
+
+# Disable directory browsing
+Options -Indexes
+
+# Default files
+DirectoryIndex index.php index.html
+
+# Block access to sensitive files (basic protection)
+<FilesMatch "^(\.env|\.git|config\.php|db\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Note: Security headers are better configured in PHP (see security-headers.php)
+# This avoids Apache module conflicts in Laragon

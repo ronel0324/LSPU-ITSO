@@ -1,0 +1,49 @@
+.driver-popover.itso-tour {
+  background: #ffffff;
+  color: #333;
+  border-radius: 10px;
+  padding: 18px;
+  max-width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.itso-tour .driver-popover-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #28453D;
+}
+
+.itso-tour .driver-popover-description {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.itso-tour .driver-popover-progress-text {
+  font-size: 12px;
+  color: #888;
+}
+
+.itso-tour .driver-popover-next-btn,
+.itso-tour .driver-popover-prev-btn {
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  text-shadow: none;
+}
+
+.itso-tour .driver-popover-next-btn {
+  background: #28453D;
+  color: #fff;
+  border: none;
+}
+
+.itso-tour .driver-popover-prev-btn {
+  background: #eee;
+  color: #333;
+  border: none;
+}
+
+.itso-tour .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #ffffff;
+}
